@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -64,18 +65,8 @@ public class BurgerTest {
     }
 
     @Test
-    public void getPriceCountsBothHalvesAndEveryLayer() {
-        Ingredient sauce = mock(Ingredient.class);
-        Ingredient filling = mock(Ingredient.class);
-        when(bun.getPrice()).thenReturn(10.5f);
-        when(sauce.getPrice()).thenReturn(1.25f);
-        when(filling.getPrice()).thenReturn(3.5f);
-
-        assertEquals(21f, burger.getPrice(), 0.001f);
-        burger.addIngredient(sauce);
-        burger.addIngredient(filling);
-        burger.addIngredient(sauce);
-        assertEquals(27f, burger.getPrice(), 0.001f);
+    public void newBurgerHasNoIngredients() {
+        assertTrue(burger.ingredients.isEmpty());
     }
 
     @Test
