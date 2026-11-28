@@ -86,8 +86,8 @@ public class BurgerTest {
         burger.addIngredient(new Ingredient(IngredientType.FILLING, "cutlet", 5f));
         burger.moveIngredient(1, 0);
 
-        assertEquals(String.format("(==== sesame bun ====)%1$n= filling cutlet =%1$n"
-                + "= sauce hot sauce =%1$n(==== sesame bun ====)%1$n%1$nPrice: %2$f%1$n", System.lineSeparator(), 31f),
+        assertEquals(String.format("(==== sesame bun ====)%n= filling cutlet =%n"
+                + "= sauce hot sauce =%n(==== sesame bun ====)%n%nPrice: %f%n", 31f),
                 burger.getReceipt());
     }
 }
