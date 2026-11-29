@@ -51,17 +51,27 @@ public class BurgerTest {
     }
 
     @Test
-    public void moveIngredientReordersLayers() {
-        Ingredient sauce = mock(Ingredient.class);
-        Ingredient filling = mock(Ingredient.class);
-        Ingredient extra = mock(Ingredient.class);
-        burger.addIngredient(sauce);
-        burger.addIngredient(filling);
-        burger.addIngredient(extra);
+    public void moveIngredientFromFirstToLast() {
+        List<Ingredient> layers = addThreeLayers();
+
         burger.moveIngredient(0, 2);
-        assertEquals(List.of(filling, extra, sauce), burger.ingredients);
+
+        assertEquals(List.of(layers.get(1), layers.get(2), layers.get(0)), burger.ingredients);
+    }
+
+    @Test
+    public void moveIngredientFromLastToFirst() {
+        List<Ingredient> layers = addThreeLayers();
+
         burger.moveIngredient(2, 0);
-        assertEquals(List.of(sauce, filling, extra), burger.ingredients);
+
+        assertEquals(List.of(layers.get(2), layers.get(0), layers.get(1)), burger.ingredients);
+    }
+
+    private List<Ingredient> addThreeLayers() {
+        List<Ingredient> layers = List.of(mock(Ingredient.class), mock(Ingredient.class), mock(Ingredient.class));
+        layers.forEach(burger::addIngredient);
+        return layers;
     }
 
     @Test
